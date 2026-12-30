@@ -176,5 +176,39 @@ export async function fetchContratoDetalhe({ cnpj, ano, id }) {
     throw new Error(`Erro na requisição: ${response.status}`)
   }
 
-  return response.json()
+  const contrato = await response.json()
+
+  try {
+    const termos = []
+    const tamanhoPagina = 100
+    let pagina = 1
+
+    while (true) {
+      const termosUrl = `https://pncp.gov.br/pncp-api/v1/orgaos/${cnpj}/contratos/${ano}/${id}/termos?pagina=${pagina}&tamanhoPagina=${tamanhoPagina}`
+      const termosResponse = await fetch(termosUrl, {
+        headers: { Accept: "application/json" },
+      })
+
+      if (termosResponse.status === 204) break
+      if (!termosResponse.ok) throw new Error(`Erro na requisição: ${termosResponse.status}`)
+
+      const paginaTermos = await termosResponse.json()
+      termos.push(...paginaTermos)
+
+      if (paginaTermos.length < tamanhoPagina) break
+      pagina += 1
+    }
+
+    const quantidadeAditivos = termos.filter((termo) =>
+      termo.tipoTermoContratoNome
+        ?.normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .includes("aditivo")
+    ).length
+
+    return { ...contrato, quantidadeAditivos }
+  } catch {
+    return { ...contrato, quantidadeAditivos: null }
+  }
 }

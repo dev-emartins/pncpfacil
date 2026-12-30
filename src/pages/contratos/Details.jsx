@@ -91,6 +91,18 @@ function ContractDetails() {
                     </span>
                   )}
                 </p>
+                <p>
+                  <strong className="font-bold">Aditivado: </strong>
+                  {resultado.quantidadeAditivos == null
+                    ? "Não informado"
+                    : resultado.quantidadeAditivos > 0
+                      ? "Sim"
+                      : "Não"}
+                </p>
+                <p>
+                  <strong className="font-bold">Quantidade de aditivos: </strong>
+                  {resultado.quantidadeAditivos ?? "Não informado"}
+                </p>
                 <div className="py-5">
                   <Button as="a"
                     
