@@ -38,8 +38,12 @@ function Contract() {
     [filters]
   )
 
-  const { items, loading, erro, pagina, totalPaginas, search, goToPage } =
-    usePncpSearch(fetcher)
+  const { items, loading, erro, pagina, totalPaginas, search, goToPage } = usePncpSearch(fetcher)
+
+  const hasCnpj = String(filters.cnpj || "").replace(/\D/g, "").length === 14
+  const modeHint = hasCnpj
+    ? "Busca por vigência de contratos no órgão informado (CNPJ)."
+    : "Sem CNPJ: busca contratos incluídos ou atualizados no período (atualização global)."
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -60,6 +64,10 @@ function Contract() {
         />
       </SearchPanel>
 
+      <p className="w-full text-center text-xs text-ink-faint -mt-3 px-2">
+        {modeHint}
+      </p>
+
       <ErrorMessage message={erro} />
       {loading && <SkeletonLoader />}
 
@@ -67,7 +75,14 @@ function Contract() {
         <div className="w-full flex flex-col gap-5">
           <div className="w-full bg-card rounded-2xl border border-line/80 shadow-sm px-5 py-4">
             <h2 className="text-base sm:text-lg font-semibold text-ink-secondary text-center">
-              Contratos encontrados - {toBrazilianDate(filters.dataInicial)} a {toBrazilianDate(filters.dataFinal)}
+              Contratos encontrados
+              {filters.dataInicial && filters.dataFinal && (
+                <span className="block text-sm font-normal text-ink-faint mt-1">
+                  {toBrazilianDate(filters.dataInicial)} a{" "}
+                  {toBrazilianDate(filters.dataFinal)}
+                  {hasCnpj ? " · filtro por vigência + CNPJ" : " · por atualização"}
+                </span>
+              )}
             </h2>
           </div>
 

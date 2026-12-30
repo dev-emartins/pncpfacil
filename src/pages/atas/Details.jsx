@@ -148,14 +148,9 @@ function MinuteDetails() {
                   </p>
                 )}
                 <p>
-                  <strong className="text-ink">Usuário responsável: </strong>
-                  {resultado.usuarioNome || resultado.usuario || "N/A"}
-                </p>
-                <p>
                   <strong className="text-ink">Controle PNCP: </strong>
                   <span className="font-mono text-xs">
-                    {resultado.numeroControlePNCP ||
-                      resultado.numeroControlePncp ||
+                    {resultado.numeroControlePNCP || resultado.numeroControlePncp ||
                       "N/A"}
                   </span>
                 </p>

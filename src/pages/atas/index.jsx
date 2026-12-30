@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react"
+import { useState, useCallback } from "react"
 import {
   Pagination,
   SkeletonLoader,
@@ -16,8 +16,6 @@ import {
   formatSequencial,
   toBrazilianDate,
   parsePncpAtaIds,
-  getDefaultDateRange,
-  apiDateToInput,
 } from "@/utils/formatters"
 
 function Minutes() {
@@ -26,18 +24,10 @@ function Minutes() {
     dataFinal: "",
     cnpj: "",
   })
-
-  // Pré-seleciona os últimos 15 dias (útil no modo /atas/atualizacao)
-  useEffect(() => {
-    const { dataInicial, dataFinal } = getDefaultDateRange(15)
-    setFilters((prev) => ({
-      ...prev,
-      dataInicial: apiDateToInput(dataInicial),
-      dataFinal: apiDateToInput(dataFinal),
-    }))
-  }, [])
+  const [hasSearched, setHasSearched] = useState(false)
 
   const handleFilterChange = (field, value) => {
+    setHasSearched(false)
     setFilters((prev) => ({ ...prev, [field]: value }))
   }
 
@@ -65,6 +55,7 @@ function Minutes() {
     ) {
       return
     }
+    setHasSearched(true)
     search(1)
   }
 
@@ -176,8 +167,7 @@ function Minutes() {
       {!loading &&
         items.length === 0 &&
         !erro &&
-        filters.dataInicial &&
-        filters.dataFinal && (
+        hasSearched && (
           <EmptyMessage message="Nenhuma ata encontrada para os filtros informados. Com CNPJ, o período filtra a vigência da ata; sem CNPJ, filtra a data de atualização no PNCP." />
         )}
     </div>

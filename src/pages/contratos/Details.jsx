@@ -92,6 +92,10 @@ function ContractDetails() {
                   )}
                 </p>
                 <p>
+                  <strong className="font-bold">Controle do PNCP: </strong>
+                  {resultado.numeroControlePNCP || resultado.numeroControlePncp || "N/A"}
+                </p>
+                <p>
                   <strong className="font-bold">Aditivado: </strong>
                   {resultado.quantidadeAditivos == null
                     ? "Não informado"
@@ -99,10 +103,14 @@ function ContractDetails() {
                       ? "Sim"
                       : "Não"}
                 </p>
-                <p>
-                  <strong className="font-bold">Quantidade de aditivos: </strong>
-                  {resultado.quantidadeAditivos ?? "Não informado"}
-                </p>
+                {
+                  resultado.quantidadeAditivos > 0 && (
+                    <p>
+                      <strong className="font-bold">Quantidade de Aditivos: </strong>
+                      {resultado.quantidadeAditivos}
+                    </p>
+                  )
+                }                
                 <div className="py-5">
                   <Button as="a"
                     
